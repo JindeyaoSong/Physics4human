@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preface — Physics4human</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-paper: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #526071;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.82;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .paper {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 3.2rem 3.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .home-crumb:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-btn:hover { color: var(--text-main); }
+
+    .lang-btn.active {
+      background: var(--bg-paper);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .doc-header {
+      padding-bottom: 1.4rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .doc-badge {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 1.35rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    html[lang="zh"] p {
+      text-align: left;
+      hyphens: none;
+    }
+
+    .article-footer {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .footer-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 680px) {
+      body { padding: 0.75rem 0.5rem 2.5rem; }
+      .paper { padding: 1.5rem 1.25rem 2.2rem; border-radius: 12px; }
+      p { text-align: left; }
+    }
+
+    .comments-section {
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .comments-title {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11pt; }
+      .top-nav, .article-footer, .comments-section { display: none !important; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <main class="paper">
+    <div class="top-nav">
+      <a class="home-crumb js-home-link" href="../index.html">
+        <span aria-hidden="true">&larr;</span>
+        <span data-i18n="homeNav"></span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        <button type="button" class="lang-btn" data-set-lang="de">Deutsch</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+
+    <article class="lang-pane" data-lang="en">
+  <header class="doc-header">
+    <span class="doc-badge">Physics4human · Preface</span>
+    <h1>Preface</h1>
+  </header>
+  <p>This series of articles was founded at a time when AI is advancing by leaps and bounds. With AI's help, the assignments that once took hours to complete, the code that kept one stuck for weeks with no idea where to start, the new skills that took months to learn — almost all of them can now be done efficiently and to a high standard within minutes to hours, even if you, sitting in front of the screen, know next to nothing about the knowledge required or the details of the process! And those barriers of knowledge or skill that one spent many years of effort building up — how fragile, even laughable, they look now. I myself was an undergraduate in the physics department when I wrote these words. We have to admit that the way almost everyone learns has been thoroughly changed by AI, and will keep being changed for the foreseeable future. Correspondingly, the traditional teaching method of universities is coming under strain. In some countries, university lectures still require mandatory attendance, so perhaps everything can still appear to run normally. But in countries without attendance requirements, the impact is already severe! For disciplines like mathematics and physics, the basic knowledge is relatively stable, and over long years of teaching it has become highly systematized. It is certain that, given simply a few suitable prompts, the quality of what AI produces is unquestionably far beyond what almost any professor in these fields can achieve in a 1.5- or 2-hour lecture following a traditional teaching style — at any university, without exception!</p>
+  <p>This column is a series of articles on theoretical physics. Just as the column's name "Physics4human" suggests, every article here is offered in three languages — English, German and Chinese — written by me in collaboration with AI, and dedicated to offering a possibility to those humans who are maybe dissatisfied with the content and quality of university teaching, and who genuinely want to experience the charm of physics. I must admit that many of the contents and topics in these articles would have been simply impossible to complete without AI's assistance. I do not feel depressed nor ashamed that writing these articles sometimes requires AI's assistance; on the contrary, I feel excited and gratified. The Chinese philosopher 荀子 said more than two thousand years ago: "<em>Natura sapientis non differt, tantummodo rebus externis bene utitur.</em>" It is precisely with AI's help that I dare to attempt, in this series, those ideas that previously were only faint in my mind — and even to touch, at an unprecedented depth, topics far beyond the textbook that I had never even thought of before, and to produce refined visualizations or computer simulations. The topics currently planned include classical mechanics, electrodynamics, quantum mechanics, and statistical physics. In the articles I will try to focus on the so-called physical pictures, the presentation of visualizations, and some more realistic applications. Unlike similar content, which is mostly lecture notes, this series aims to build systematic knowledge, using clear and heuristic language as far as possible, but without deliberately avoiding the genuinely complex parts of mathematics or physics or the parts that are still under debate. This series will keep updating, but due to my limited personal ability, the frequency of updates may be irregular.</p>
+</article>
+
+    <article class="lang-pane" data-lang="de" hidden>
+  <header class="doc-header">
+    <span class="doc-badge">Physics4human · Vorwort</span>
+    <h1>Vorwort</h1>
+  </header>
+  <p>Diese Reihe entstand in einer Zeit, in der die KI unglaublich rapid voranschreitet. Mit Hilfe der KI lassen sich die Aufgaben, für die man früher Stunden gebraucht hat, der Code, an dem man wochenlang herumgerätselt hat, die neuen Fähigkeiten, deren Erlernen Monate gekostet hat – fast alles davon lässt sich heute innerhalb von Minuten bis Stunden effizient und ziemlich befriedigend erledigen, selbst wenn du vor dem Bildschirm so gut wie nichts über das dafür nötige Wissen, die Details des Prozesses mehr weißt! Und diese Wissens- oder Fähigkeitsbarrieren, für deren Aufbau mancher viele Jahre aufgewendet – wie fragil, ja sogar lächerlich sind sie heute? Ich selbst war, als ich diese Zeilen schrieb, Bachelorstudent der Physik. Wir müssen zugeben, dass die Art und Weise, wie nahezu alle Studenten lernen, durch die KI von Grund auf verändert worden ist und auch in absehbarer Zukunft weiter verändert werden wird. Dementsprechend gerät die traditionelle Lehrmethode an den Universitäten unter Druck. In manchen Ländern ist die Anwesenheit in Lehrveranstaltungen verpflichtend, dann könnte es nach außen hin vielleicht noch alles normal zu funktionieren scheinen. In den Ländern jedoch, in denen es keine Anwesenheitspflicht gibt, ist dieser Druck bereits sehr heftig! Bei Disziplinen wie Mathematik und Physik ist das Grundwissen ohnehin relativ stabil und im Laufe einer langen Lehrtradition stark systematisiert worden. Sicher ist: Gibt man der KI einfach einige passende Prompts, so liegt die Qualität ihrer Ausgabe zweifellos weit über dem, was nahezu jeder Professor dieser Fächer in einer 1,5- oder 2-stündigen Vorlesung nach traditionellem Lehrplan und traditioneller Lehrmethode erreichen kann – an jeder Universität, ohne Ausnahme!</p>
+  <p>Diese Kolumne ist eine Reihe von Artikeln über theoretische Physik. Wie schon der Name der Kolumne, „Physics4human“, sagt, erscheinen alle Artikel dieser Kolumne in drei Sprachen – Deutsch, Englisch und Chinesisch –, verfasst von mir in Zusammenarbeit mit der KI. Sie möchte denjenigen Menschen eine Möglichkeit bieten, die mit Inhalt und Qualität der Vorlesungen unzufrieden sind und die den Reiz der Physik wirklich erleben möchten. Ich muss zugeben, dass viele Inhalte und Themen der Artikel ohne die Hilfe der KI gar nicht zu bewältigen gewesen wären. Es frustriert mich aber nicht und ist mir auch nicht peinlich, dass das Schreiben dieser Artikel manchmal die Hilfe der KI erfordert – im Gegenteil, es begeistert und freut mich. Der chinesische Philosoph 荀子 sagte vor über zweitausend Jahren: „Natura sapientis non differt, tantummodo rebus externis bene utitur.“ Gerade dank der Hilfe der KI wage ich es erst, in dieser Reihe jene Ideen aufzugreifen, die zuvor nur in meinem Kopf aufblitzten, ja sogar Themen, die weit über das Lehrbuch hinausgehen und an die ich früher nicht einmal gedacht hätte, in einer bisher nie erreichten Tiefe zu berühren und ansprechende Visualisierungen oder Computersimulationen zu erstellen. Die derzeit geplanten Themen umfassen klassische Mechanik, Elektrodynamik, Quantenmechanik und statistische Physik. In den Artikeln werde ich den Schwerpunkt auf die sogenannten physikalischen Bilder, die visuelle Darstellung und die Anwendung der Theorie legen. Anders als ähnliche Inhalte, die meist Vorlesungsmitschriften sind, bemüht sich diese Kolumne um ein vollständiges, weitgespanntes Wissenssystem – möglichst in klarer, heuristischer Sprache und verständlichem Stil, ohne dabei jedoch die wirkliche Komplexität der Mathematik oder Physik und die noch umstrittenen Themen bewusst zu umgehen. Es wird zu dieser Kolumne langfristig neue Artikeln hinzugefügt, doch aufgrund meiner begrenzten eigenen Kraft könnte die Aktualisierungsfrequenz allerdings unregelmäßig sein.</p>
+</article>
+
+    <article class="lang-pane" data-lang="zh" hidden>
+  <header class="doc-header">
+    <span class="doc-badge">Physics4human · 前言</span>
+    <h1>前言</h1>
+  </header>
+  <p>本系列创立于AI突飞猛进之时。借助于AI，那些曾经需要数小时才能完成的作业、那些纠结数周仍然没有头绪的代码、那些耗费数月才能学会的新技能，几乎无不可以在几分钟到数小时的时间内被高效、高质量地完成，哪怕屏幕前的你对这其中需要的知识、过程中的细节等等知之甚少！有些曾经耗费了不知道多少年的努力，自认为建立起的知识或是技能壁垒，现在又是多么脆弱甚至可笑呢？我本人写下这些内容时正在物理系读本科。我们不得不承认，几乎所有人的学习方式已经被AI彻底地改变了，而且在可以预见的将来仍然会被继续改变。与之相对应的是大学的教学模式正在受到冲击。在一些国家，大学的课堂强制要求出勤，也许一切还能在表面上维持正常的运转。但是在那些没有课堂考勤制度的国家，这样的冲击已经十分剧烈！对于数学、物理这样的基础学科，基础的知识本就相对稳定，在长期的教学中也变得高度体系化。可以肯定的是，只要简单给予AI一些合适的提示词，AI输出的质量毫无疑问远超出这些专业几乎所有教授的1.5或2个小时内按照传统大纲和授课方式所能达到的课堂质量，在任何大学都不例外！</p>
+  <p>本专栏上是一系列关于理论物理的文章。就如专栏的名字“Physics4human”一样，本专栏的所有文章提供中、英、德三种语言，由我和AI配合写作完成，致力于为那些对传统大学课堂的模式感到无所适从、对大学授课的内容和质量感到不满、并且真正想领略物理魅力的人类提供一种可能。我必须承认，文章中的许多内容和主题，如果没有AI的帮助根本就不可能完成。我并不因为写作这些文章有时需要借助于AI而感到沮丧甚至羞耻，反而感到兴奋和欣慰。中国的荀子在两千多年前就说过，“君子生非异也，善假于物也。”正是有了AI的帮助，我才敢于尝试在专栏中涉及那些之前在脑中若隐若现的想法、甚至以前所未有的深度触碰那些远远超出教科书之外、之前想都不曾想过的话题，做出精美的可视化或者计算机仿真。目前计划涵盖的专题内容包括经典力学、电动力学、量子力学与统计物理学。在文章中，我会着重聚焦于物理图像的构建，可视化的呈现，理论的应用。不同于类似的内容多为课堂笔记，本专栏致力于构建完整、广阔的知识体系，尽量用清晰的语言和易懂的风格，但是不刻意回避数学或物理上真正复杂的地方和仍在争议的部分。本专栏将会长期更新，但是受限于我个人的精力可能更新频率不定。</p>
+</article>
+
+    <section class="comments-section" aria-label="Comments">
+      <h2 class="comments-title" data-i18n="commentsTitle"></h2>
+      <div id="giscus-container"></div>
+    </section>
+
+    <footer class="article-footer">
+      <a class="footer-btn js-home-link" href="../index.html">
+        <span aria-hidden="true">&larr;</span>
+        <span data-i18n="backHome"></span>
+      </a>
+      <a class="footer-btn" href="#top">
+        <span aria-hidden="true">&uarr;</span>
+        <span data-i18n="backTop"></span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const GISCUS_LANG = { en: "en", de: "de", zh: "zh-CN" };
+      const META = {
+        en: {
+          title: "Preface — Physics4human",
+          homeNav: "Physics4human · Homepage",
+          backHome: "Back to Homepage",
+          backTop: "Back to top",
+          commentsTitle: "Comments & Discussion"
+        },
+        de: {
+          title: "Vorwort — Physics4human",
+          homeNav: "Physics4human · Startseite",
+          backHome: "Zurück zur Startseite",
+          backTop: "Nach oben",
+          commentsTitle: "Kommentare & Diskussion"
+        },
+        zh: {
+          title: "前言 — Physics4human",
+          homeNav: "Physics4human · 主页",
+          backHome: "返回主页",
+          backTop: "返回顶部",
+          commentsTitle: "评论与讨论"
+        }
+      };
+
+      let giscusLoaded = false;
+
+      function loadOrUpdateGiscus(lang) {
+        const gLang = GISCUS_LANG[lang] || "en";
+        if (!giscusLoaded) {
+          giscusLoaded = true;
+          const container = document.getElementById("giscus-container");
+          if (container) {
+            const s = document.createElement("script");
+            s.src = "https://giscus.app/client.js";
+            s.setAttribute("data-repo", "JindeyaoSong/Physics4human");
+            s.setAttribute("data-repo-id", "R_kgDOV-rQ9w");
+            s.setAttribute("data-category-id", "DIC_kwDOV-rQ984DMIx0");
+            s.setAttribute("data-mapping", "pathname");
+            s.setAttribute("data-strict", "0");
+            s.setAttribute("data-reactions-enabled", "1");
+            s.setAttribute("data-emit-metadata", "0");
+            s.setAttribute("data-input-position", "bottom");
+            s.setAttribute("data-theme", "light");
+            s.setAttribute("data-lang", gLang);
+            s.setAttribute("crossorigin", "anonymous");
+            s.async = true;
+            container.appendChild(s);
+          }
+          return;
+        }
+        const iframe = document.querySelector("iframe.giscus-frame");
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { lang: gLang } } },
+            "https://giscus.app"
+          );
+        }
+      }
+
+      function setLanguage(lang) {
+        if (!META[lang]) lang = "en";
+        const meta = META[lang];
+
+        document.documentElement.lang = lang;
+        document.title = meta.title;
+
+        document.querySelectorAll(".lang-pane").forEach(el => {
+          el.hidden = (el.getAttribute("data-lang") !== lang);
+        });
+
+        document.querySelectorAll("[data-set-lang]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (meta[key] !== undefined) el.textContent = meta[key];
+        });
+
+        document.querySelectorAll(".js-home-link").forEach(a => {
+          a.setAttribute("href", "../index.html?lang=" + encodeURIComponent(lang));
+        });
+
+        try { localStorage.setItem("p4h-lang", lang); } catch (e) {}
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          history.replaceState(null, "", url.toString());
+        } catch (e) {}
+
+        loadOrUpdateGiscus(lang);
+      }
+
+      document.querySelectorAll("[data-set-lang]").forEach(btn => {
+        btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-set-lang")));
+      });
+
+      let initial = "en";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        const saved = localStorage.getItem("p4h-lang");
+        if (qLang && META[qLang]) initial = qLang;
+        else if (saved && META[saved]) initial = saved;
+      } catch (e) {}
+
+      setLanguage(initial);
+    })();
+  </script>
+</body>
+</html>
