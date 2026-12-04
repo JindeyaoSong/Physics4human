@@ -257,6 +257,12 @@
                 <span class="chapter-arrow" aria-hidden="true">&rarr;</span>
               </a>
             </li>
+            <li>
+              <a class="chapter-link" id="ed-ch2-link" href="Electrodynamics/2/index.html">
+                <span data-i18n="ed2"></span>
+                <span class="chapter-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
           </ul>
         </li>
 
@@ -293,10 +299,11 @@
           cm: "Classical Mechanics",
           ed: "Electrodynamics",
           ed1: "1. Mathematical Preliminaries",
+          ed2: "2. Electrostatics",
           qm: "Quantum Mechanics",
           sp: "Statistical Physics",
           soon: "Not available",
-          available: "1 chapter",
+          available: "2 chapters",
           commentsTitle: "Comments & Discussion"
         },
         de: {
@@ -306,10 +313,11 @@
           cm: "Klassische Mechanik",
           ed: "Elektrodynamik",
           ed1: "1. Mathematische Vorbereitungen",
+          ed2: "2. Elektrostatik",
           qm: "Quantenmechanik",
           sp: "Statistische Physik",
           soon: "Nicht vorgebreitet",
-          available: "1 Kapitel",
+          available: "2 Kapitel",
           commentsTitle: "Kommentare & Diskussion"
         },
         zh: {
@@ -319,10 +327,11 @@
           cm: "经典力学",
           ed: "电动力学",
           ed1: "1. 数学准备",
+          ed2: "2. 静电学",
           qm: "量子力学",
           sp: "统计物理",
           soon: "未上线",
-          available: "1 章已上线",
+          available: "2 章已上线",
           commentsTitle: "评论与讨论"
         }
       };
@@ -385,6 +394,10 @@
         const ch1 = document.getElementById("ed-ch1-link");
         if (ch1) {
           ch1.setAttribute("href", "Electrodynamics/1/index.html?lang=" + encodeURIComponent(lang));
+        }
+        const ch2 = document.getElementById("ed-ch2-link");
+        if (ch2) {
+          ch2.setAttribute("href", "Electrodynamics/2/index.html?lang=" + encodeURIComponent(lang));
         }
 
         try { localStorage.setItem("p4h-lang", lang); } catch (e) {}
