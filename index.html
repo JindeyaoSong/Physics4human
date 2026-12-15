@@ -269,6 +269,12 @@
                 <span class="chapter-arrow" aria-hidden="true">&rarr;</span>
               </a>
             </li>
+            <li>
+              <a class="chapter-link" id="ed-ch4-link" href="Electrodynamics/4/index.html">
+                <span data-i18n="ed4"></span>
+                <span class="chapter-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
           </ul>
         </li>
 
@@ -307,10 +313,11 @@
           ed1: "1. Mathematical Preliminaries",
           ed2: "2. Electrostatics",
           ed3: "3. Laplace and Poisson Equations",
+          ed4: "4. Electric Multipoles",
           qm: "Quantum Mechanics",
           sp: "Statistical Physics",
           soon: "Not available",
-          available: "3 chapters",
+          available: "4 chapters",
           commentsTitle: "Comments & Discussion"
         },
         de: {
@@ -322,10 +329,11 @@
           ed1: "1. Mathematische Vorbereitungen",
           ed2: "2. Elektrostatik",
           ed3: "3. Laplace- und Poisson-Gleichung",
+          ed4: "4. Elektrische Multipole",
           qm: "Quantenmechanik",
           sp: "Statistische Physik",
           soon: "Nicht vorgebreitet",
-          available: "3 Kapitel",
+          available: "4 Kapitel",
           commentsTitle: "Kommentare & Diskussion"
         },
         zh: {
@@ -337,10 +345,11 @@
           ed1: "1. 数学准备",
           ed2: "2. 静电学",
           ed3: "3. 拉普拉斯方程与泊松方程",
+          ed4: "4. 电多极矩",
           qm: "量子力学",
           sp: "统计物理",
           soon: "未上线",
-          available: "3 章已上线",
+          available: "4 章已上线",
           commentsTitle: "评论与讨论"
         }
       };
@@ -411,6 +420,10 @@
         const ch3 = document.getElementById("ed-ch3-link");
         if (ch3) {
           ch3.setAttribute("href", "Electrodynamics/3/index.html?lang=" + encodeURIComponent(lang));
+        }
+        const ch4 = document.getElementById("ed-ch4-link");
+        if (ch4) {
+          ch4.setAttribute("href", "Electrodynamics/4/index.html?lang=" + encodeURIComponent(lang));
         }
 
         try { localStorage.setItem("p4h-lang", lang); } catch (e) {}
